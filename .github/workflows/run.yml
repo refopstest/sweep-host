@@ -1,0 +1,17 @@
+name: Relay host
+run-name: relay ${{ inputs.payload }}
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: JSON with every setting (the relay Worker fills it)
+        required: true
+        type: string
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  host:
+    uses: azdevex/sweep-host/.github/workflows/host.yml@devops
+    with:
+      payload: ${{ inputs.payload }}
